@@ -1,0 +1,16 @@
+name: Build SkydiveWake
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: make build
+      - run: ditto -c -k --sequesterRsrc --keepParent build/SkydiveWake.app SkydiveWake.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SkydiveWake-arm64
+          path: SkydiveWake.zip
+          if-no-files-found: error
+          
